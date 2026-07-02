@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ko" class="dark">
+<!--
+  ============================================================
+  ✏️  개인 프로필 웹사이트 — 수정 가이드
+  ============================================================
+  아래 항목만 본인 정보로 바꾸면 됩니다. 코드 곳곳의
+  "✏️ 여기를 본인 정보로 수정하세요" 주석을 참고하세요.
+
+    1) <title> 및 네비 로고 이니셜
+    2) Hero: 이름(영문/한글), 직무(Job Position), 소개 문단, 프로필 이미지
+    3) About: 자기소개 문단
+    4) My Skills: 기술 스택 배지
+    5) Experience: 경력 항목(01, 02 …)
+    6) Projects: 프로젝트 카드 3개
+    7) Contact: 이메일 / GitHub / 웹사이트 링크
+
+  빌드 불필요 — 이 파일을 브라우저로 바로 열면 됩니다.
+  ============================================================
+-->
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- ✏️ 여기를 본인 정보로 수정하세요: 브라우저 탭 제목 -->
+  <title>홍길동 · 프론트엔드 개발자</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: 디스플레이(Space Grotesk) + 본문(Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            lime: {
+              DEFAULT: '#c9f227',
+              400: '#d4f74d',
+              500: '#c9f227',
+              600: '#b6e600',
+            },
+            deep: {
+              900: '#12102b',
+              800: '#1a1440',
+              700: '#2a1f66',
+              600: '#3b2b8f',
+            },
+          },
+          fontFamily: {
+            sans: ['Quicksand', 'system-ui', 'sans-serif'],
+            display: ['Fredoka', 'Quicksand', 'sans-serif'],
+          },
+        },
+      },
+      // .light 클래스가 <html>에 있을 때 적용되는 커스텀 variant (light:...)
+      plugins: [
+        function ({ addVariant }) {
+          addVariant('light', '.light &');
+        },
+      ],
+    };
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+
+    /* 히어로 배경 그라데이션 (퍼플 → 라임 글로우) */
+    .hero-gradient {
+      background:
+        radial-gradient(120% 90% at 85% 0%, rgba(201, 242, 39, 0.28) 0%, rgba(201, 242, 39, 0) 45%),
+        radial-gradient(90% 90% at 10% 20%, rgba(59, 43, 143, 0.55) 0%, rgba(59, 43, 143, 0) 60%),
+        linear-gradient(160deg, #2a1f66 0%, #1a1440 45%, #12102b 100%);
+    }
+    .light .hero-gradient {
+      background:
+        radial-gradient(120% 90% at 85% 0%, rgba(182, 230, 0, 0.35) 0%, rgba(182, 230, 0, 0) 45%),
+        radial-gradient(90% 90% at 10% 20%, rgba(140, 120, 240, 0.35) 0%, rgba(140, 120, 240, 0) 60%),
+        linear-gradient(160deg, #e9e6ff 0%, #f4f3ff 55%, #ffffff 100%);
+    }
+
+    /* 유리(글래스) 카드 */
+    .glass {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(8px);
+    }
+    .light .glass {
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(20, 20, 60, 0.10);
+    }
+
+    /* 스파클 반짝임 */
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.35; transform: scale(0.85) rotate(0deg); }
+      50%      { opacity: 1;    transform: scale(1.1) rotate(15deg); }
+    }
+    .twinkle { animation: twinkle 3.2s ease-in-out infinite; transform-origin: center; }
+    .twinkle.delay-1 { animation-delay: 0.8s; }
+    .twinkle.delay-2 { animation-delay: 1.6s; }
+
+    /* 스크롤 진입 애니메이션 */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* 커스텀 스크롤바 */
+    ::-webkit-scrollbar { width: 10px; }
+    ::-webkit-scrollbar-track { background: #12102b; }
+    ::-webkit-scrollbar-thumb { background: #3b2b8f; border-radius: 8px; }
+    ::-webkit-scrollbar-thumb:hover { background: #c9f227; }
+  </style>
+</head>
+
+<body class="font-sans bg-deep-900 text-white light:bg-white light:text-deep-900 transition-colors duration-500 selection:bg-lime selection:text-deep-900">
+
+  <!-- ============ 네비게이션 바 ============ -->
+  <header class="sticky top-0 z-50 glass">
+    <nav class="max-w-[57.6rem] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+      <!-- ✏️ 여기를 본인 정보로 수정하세요: 로고 이니셜 -->
+      <a href="#hero" class="font-display text-xl font-700 tracking-tight">
+        홍<span class="text-lime">.</span>
+      </a>
+
+      <div class="flex items-center gap-1 sm:gap-2">
+        <a href="#about"    class="hidden sm:inline-block px-3 py-2 text-sm font-medium text-white/70 light:text-deep-900/70 hover:text-lime transition-colors">About</a>
+        <a href="#skills"   class="hidden sm:inline-block px-3 py-2 text-sm font-medium text-white/70 light:text-deep-900/70 hover:text-lime transition-colors">Skills</a>
+        <a href="#work"     class="hidden sm:inline-block px-3 py-2 text-sm font-medium text-white/70 light:text-deep-900/70 hover:text-lime transition-colors">Work</a>
+        <a href="#projects" class="hidden sm:inline-block px-3 py-2 text-sm font-medium text-white/70 light:text-deep-900/70 hover:text-lime transition-colors">Projects</a>
+        <a href="#contact"  class="hidden sm:inline-block px-3 py-2 text-sm font-medium text-white/70 light:text-deep-900/70 hover:text-lime transition-colors">Contact</a>
+
+        <!-- 다크/라이트 토글 -->
+        <button id="theme-toggle" aria-label="테마 전환"
+                class="ml-1 grid place-items-center w-10 h-10 rounded-full glass hover:ring-2 hover:ring-lime/60 transition">
+          <span class="sun hidden text-lg">☀️</span>
+          <span class="moon text-lg">🌙</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="max-w-[57.6rem] mx-auto px-5 sm:px-8">
+
+    <!-- ============ HERO ============ -->
+    <section id="hero" class="hero-gradient -mx-5 sm:-mx-8 px-5 sm:px-8 rounded-b-[2.5rem] overflow-hidden">
+      <div class="max-w-[57.6rem] mx-auto py-16 sm:py-24 grid md:grid-cols-[1.4fr_1fr] gap-10 items-center">
+
+        <!-- 좌: 텍스트 -->
+        <div class="reveal">
+          <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-lime/60 text-lime text-xs font-semibold tracking-wide uppercase">
+            <!-- ✏️ 여기를 본인 정보로 수정하세요: 직무 뱃지 -->
+            Frontend Developer
+          </span>
+
+          <!-- ✏️ 여기를 본인 정보로 수정하세요: 이름 (두 줄) -->
+          <h1 class="font-display font-700 leading-[0.95] mt-5 text-6xl sm:text-7xl lg:text-8xl">
+            <span class="block text-white light:text-deep-900">Gildong</span>
+            <span class="block text-lime">Hong</span>
+          </h1>
+
+          <!-- ✏️ 여기를 본인 정보로 수정하세요: 소개 2~3줄 -->
+          <p class="mt-6 max-w-md text-white/70 light:text-deep-900/70 leading-relaxed">
+            사용자 경험을 중요하게 생각하는 프론트엔드 개발자입니다.
+            깔끔한 코드와 인터랙션으로 아이디어를 화면 위에 구현합니다.
+            새로운 기술을 배우고 공유하는 것을 좋아합니다.
+          </p>
+
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="#projects" class="px-6 py-3 rounded-full bg-lime text-deep-900 font-semibold hover:bg-lime-400 transition-colors">
+              프로젝트 보기
+            </a>
+            <a href="#contact" class="px-6 py-3 rounded-full border border-white/25 light:border-deep-900/20 font-semibold hover:border-lime hover:text-lime transition-colors">
+              연락하기
+            </a>
+          </div>
+        </div>
+
+        <!-- 우: 프로필 이미지 + 스파클 -->
+        <div class="reveal relative justify-self-center md:justify-self-end">
+          <!-- ✦ 장식 스파클 -->
+          <svg class="twinkle absolute -top-4 -left-4 w-10 h-10 text-lime" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.4 9.6L24 12l-9.6 2.4L12 24l-2.4-9.6L0 12l9.6-2.4z"/></svg>
+          <svg class="twinkle delay-2 absolute bottom-6 -right-3 w-7 h-7 text-white light:text-deep-900" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.4 9.6L24 12l-9.6 2.4L12 24l-2.4-9.6L0 12l9.6-2.4z"/></svg>
+
+          <!-- ✏️ 여기를 본인 정보로 수정하세요: 프로필 이미지 src -->
+          <div class="w-56 h-72 sm:w-64 sm:h-80 rounded-[50%] overflow-hidden ring-2 ring-lime/70 shadow-2xl shadow-lime/10">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=500&h=650&fit=crop&crop=faces" alt="프로필 사진" class="w-full h-full object-cover" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section id="about" class="py-20 sm:py-28">
+      <div class="reveal">
+        <p class="text-lime text-sm font-semibold tracking-widest uppercase">About</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-700 mt-2">소개</h2>
+        <!-- ✏️ 여기를 본인 정보로 수정하세요: 자기소개 -->
+        <p class="mt-6 max-w-3xl text-lg leading-relaxed text-white/75 light:text-deep-900/75">
+          안녕하세요! 저는 웹의 디테일에 진심인 개발자 <span class="text-lime font-semibold">홍길동</span>입니다.
+          작은 인터랙션 하나가 제품의 인상을 바꾼다고 믿으며, 접근성과 성능을 놓치지 않는
+          프론트엔드를 지향합니다. 팀과 함께 문제를 정의하고 빠르게 실험하는 과정을 즐깁니다.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ MY SKILLS ============ -->
+    <section id="skills" class="py-16 sm:py-20">
+      <div class="reveal">
+        <div class="flex items-center gap-3">
+          <p class="text-lime text-sm font-semibold tracking-widest uppercase">My Skills</p>
+          <svg class="twinkle w-5 h-5 text-lime" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.4 9.6L24 12l-9.6 2.4L12 24l-2.4-9.6L0 12l9.6-2.4z"/></svg>
+        </div>
+        <h2 class="font-display text-3xl sm:text-4xl font-700 mt-2">기술 스택</h2>
+
+        <!-- ✏️ 여기를 본인 정보로 수정하세요: 스킬 배지들 (3종 스타일 믹스) -->
+        <div class="mt-8 flex flex-wrap gap-3">
+          <span class="px-5 py-2.5 rounded-full border border-lime/60 text-lime font-semibold">HTML</span>
+          <span class="px-5 py-2.5 rounded-full bg-white text-deep-900 font-semibold">CSS</span>
+          <span class="px-5 py-2.5 rounded-full bg-lime text-deep-900 font-semibold">JavaScript</span>
+          <span class="px-5 py-2.5 rounded-full border border-lime/60 text-lime font-semibold">React</span>
+          <span class="px-5 py-2.5 rounded-full bg-white text-deep-900 font-semibold">TypeScript</span>
+          <span class="px-5 py-2.5 rounded-full bg-lime text-deep-900 font-semibold">Tailwind CSS</span>
+          <span class="px-5 py-2.5 rounded-full border border-lime/60 text-lime font-semibold">Git</span>
+          <span class="px-5 py-2.5 rounded-full bg-white text-deep-900 font-semibold">Figma</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WORK / EXPERIENCE ============ -->
+    <section id="work" class="py-16 sm:py-20">
+      <div class="reveal">
+        <p class="text-lime text-sm font-semibold tracking-widest uppercase">Experience</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-700 mt-2">경력</h2>
+      </div>
+
+      <div class="mt-8 space-y-4">
+        <!-- ✏️ 여기를 본인 정보로 수정하세요: 경력 항목 (복제해서 추가 가능) -->
+        <div class="reveal glass rounded-2xl p-6 flex gap-5 items-start hover:-translate-y-1 hover:ring-1 hover:ring-lime/40 transition">
+          <span class="shrink-0 grid place-items-center w-11 h-11 rounded-full bg-lime text-deep-900 font-display font-700">01</span>
+          <div>
+            <div class="flex flex-wrap items-baseline gap-x-3">
+              <h3 class="text-xl font-semibold">프론트엔드 개발자 · ○○ 스타트업</h3>
+              <span class="text-lime text-sm font-medium">2023 — 현재</span>
+            </div>
+            <p class="mt-2 text-white/70 light:text-deep-900/70 leading-relaxed">
+              React 기반 대시보드를 설계·구현하고, 디자인 시스템을 도입해 개발 속도를 개선했습니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="reveal glass rounded-2xl p-6 flex gap-5 items-start hover:-translate-y-1 hover:ring-1 hover:ring-lime/40 transition">
+          <span class="shrink-0 grid place-items-center w-11 h-11 rounded-full bg-lime text-deep-900 font-display font-700">02</span>
+          <div>
+            <div class="flex flex-wrap items-baseline gap-x-3">
+              <h3 class="text-xl font-semibold">웹 퍼블리셔 인턴 · △△ 에이전시</h3>
+              <span class="text-lime text-sm font-medium">2022 — 2023</span>
+            </div>
+            <p class="mt-2 text-white/70 light:text-deep-900/70 leading-relaxed">
+              반응형 랜딩 페이지를 다수 제작하고, 웹 접근성 가이드라인을 적용했습니다.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section id="projects" class="py-16 sm:py-20">
+      <div class="reveal">
+        <p class="text-lime text-sm font-semibold tracking-widest uppercase">Portfolio</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-700 mt-2">프로젝트</h2>
+      </div>
+
+      <!-- ✏️ 여기를 본인 정보로 수정하세요: 프로젝트 카드 -->
+      <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
+        <a href="#" class="reveal group glass rounded-2xl p-6 flex flex-col hover:-translate-y-1.5 hover:ring-1 hover:ring-lime/50 transition">
+          <div class="h-36 rounded-xl bg-gradient-to-br from-deep-600 to-lime/30 mb-5 grid place-items-center text-4xl">🗂️</div>
+          <h3 class="text-lg font-semibold group-hover:text-lime transition-colors">Task Manager</h3>
+          <p class="mt-2 text-sm text-white/65 light:text-deep-900/65 leading-relaxed flex-1">
+            드래그 앤 드롭으로 할 일을 관리하는 칸반 보드 앱.
+          </p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="text-xs px-2.5 py-1 rounded-full border border-white/20 light:border-deep-900/20">React</span>
+            <span class="text-xs px-2.5 py-1 rounded-full border border-white/20 light:border-deep-900/20">Zustand</span>
+          </div>
+        </a>
+
+        <a href="#" class="reveal group glass rounded-2xl p-6 flex flex-col hover:-translate-y-1.5 hover:ring-1 hover:ring-lime/50 transition">
+          <div class="h-36 rounded-xl bg-gradient-to-br from-lime/30 to-deep-600 mb-5 grid place-items-center text-4xl">🌦️</div>
+          <h3 class="text-lg font-semibold group-hover:text-lime transition-colors">Weather Now</h3>
+          <p class="mt-2 text-sm text-white/65 light:text-deep-900/65 leading-relaxed flex-1">
+            위치 기반 실시간 날씨와 예보를 보여주는 반응형 웹앱.
+          </p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="text-xs px-2.5 py-1 rounded-full border border-white/20 light:border-deep-900/20">JavaScript</span>
+            <span class="text-xs px-2.5 py-1 rounded-full border border-white/20 light:border-deep-900/20">API</span>
+          </div>
+        </a>
+
+        <a href="#" class="reveal group glass rounded-2xl p-6 flex flex-col hover:-translate-y-1.5 hover:ring-1 hover:ring-lime/50 transition">
+          <div class="h-36 rounded-xl bg-gradient-to-br from-deep-700 to-lime/40 mb-5 grid place-items-center text-4xl">💬</div>
+          <h3 class="text-lg font-semibold group-hover:text-lime transition-colors">Chat UI Kit</h3>
+          <p class="mt-2 text-sm text-white/65 light:text-deep-900/65 leading-relaxed flex-1">
+            재사용 가능한 채팅 컴포넌트 라이브러리와 문서.
+          </p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="text-xs px-2.5 py-1 rounded-full border border-white/20 light:border-deep-900/20">TypeScript</span>
+            <span class="text-xs px-2.5 py-1 rounded-full border border-white/20 light:border-deep-900/20">Storybook</span>
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact" class="py-20 sm:py-28">
+      <div class="reveal glass rounded-3xl p-8 sm:p-12 relative overflow-hidden">
+        <svg class="twinkle absolute top-6 right-8 w-8 h-8 text-lime" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.4 9.6L24 12l-9.6 2.4L12 24l-2.4-9.6L0 12l9.6-2.4z"/></svg>
+
+        <p class="text-lime text-sm font-semibold tracking-widest uppercase">Contact</p>
+        <h2 class="font-display text-3xl sm:text-5xl font-700 mt-2">함께 일해요</h2>
+        <p class="mt-4 max-w-lg text-white/70 light:text-deep-900/70">
+          새로운 기회나 협업 제안은 언제나 환영입니다. 편하게 연락 주세요!
+        </p>
+
+        <!-- ✏️ 여기를 본인 정보로 수정하세요: 이메일 / GitHub / 웹사이트 -->
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="mailto:your@email.com"
+             class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-lime text-deep-900 font-semibold hover:bg-lime-400 transition-colors">
+            ✉️ your@email.com
+          </a>
+          <a href="https://github.com/yourusername" target="_blank" rel="noopener"
+             class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white text-deep-900 font-semibold hover:opacity-90 transition">
+            🐙 github.com/yourusername
+          </a>
+          <a href="https://your-website.com" target="_blank" rel="noopener"
+             class="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-white/25 light:border-deep-900/20 font-semibold hover:border-lime hover:text-lime transition-colors">
+            🌐 www.example.com
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="border-t border-white/10 light:border-deep-900/10">
+    <div class="max-w-[57.6rem] mx-auto px-5 sm:px-8 py-8 flex items-center justify-between text-sm text-white/50 light:text-deep-900/50">
+      <p>© 2026 홍길동 · Made with ✦</p>
+      <a href="#hero" class="hover:text-lime transition-colors">맨 위로 ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    // ===== 다크/라이트 테마 토글 =====
+    (function () {
+      const root = document.documentElement;      // <html>
+      const toggle = document.getElementById('theme-toggle');
+      const sun = toggle.querySelector('.sun');
+      const moon = toggle.querySelector('.moon');
+
+      function apply(theme) {
+        const isLight = theme === 'light';
+        root.classList.toggle('light', isLight);
+        root.classList.toggle('dark', !isLight);
+        sun.classList.toggle('hidden', !isLight);
+        moon.classList.toggle('hidden', isLight);
+      }
+
+      // 최초 로드: 저장값이 있으면 그대로, 없으면 다크가 기본 (네온 디자인 특성상)
+      const saved = localStorage.getItem('theme');
+      apply(saved === 'light' ? 'light' : 'dark');
+
+      toggle.addEventListener('click', function () {
+        const next = root.classList.contains('light') ? 'dark' : 'light';
+        localStorage.setItem('theme', next);
+        apply(next);
+      });
+    })();
+
+    // ===== 스크롤 진입 애니메이션 =====
+    (function () {
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll('.reveal').forEach(function (el) {
+        observer.observe(el);
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+
+# Claude Code local settings (personal overrides, not shared)
+.claude/settings.local.json
+
+# Logs
+*.log
